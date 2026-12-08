@@ -13,7 +13,7 @@ jinja2==3.1.6
     #   mkdocs
     #   mkdocstrings
     #   zensical
-markdown==3.11.3
+markdown==3.11.4
     # via
     #   mkdocs
     #   mkdocs-autorefs
@@ -46,13 +46,13 @@ mkdocstrings==1.0.8
     #   mkdocstrings-python
 mkdocstrings-python==2.0.11
     # via mkdocstrings
-packaging==26.3
+packaging==26.4
     # via mkdocs
 pathspec==1.1.1
     # via
     #   mkdocs
     #   zensical
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via mkdocs-get-deps
 pygments==2.21.0
     # via zensical
