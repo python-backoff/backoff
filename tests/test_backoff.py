@@ -784,7 +784,7 @@ def test_on_predicate_in_thread() -> None:
             assert ret is True
             assert len(log) == 3
 
-        except Exception as ex:  # ruff:ignore[blind-except]
+        except Exception as ex:  # ruff:ignore[catch-exception-or-base-exception]
             result.append(ex)
         else:
             result.append("success")
@@ -842,7 +842,7 @@ def test_on_exception_in_thread() -> None:
             assert keyerror_then_true(log, 3) is True
             assert len(log) == 3
 
-        except Exception as ex:  # ruff:ignore[blind-except]
+        except Exception as ex:  # ruff:ignore[catch-exception-or-base-exception]
             result.append(ex)
         else:
             result.append("success")
