@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 # decorator that that saves the target as
 # an attribute of the decorated function
 def _save_target(f: Callable[P, T]) -> Callable[P, T]:
-    f._target = f  # mypy: ignore[attr-defined] # ty:ignore[missing-attribute]
+    f._target = f  # mypy: ignore[attr-defined] # ty:ignore[missing-attribute] # pyrefly: ignore[missing-attribute]
     return f
 
 

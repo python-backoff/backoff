@@ -135,7 +135,7 @@ def test_on_exception() -> None:
         raise e
 
     log: list[Exception] = []
-    assert keyerror_then_true(log, 3) is True
+    assert keyerror_then_true(log, 3) is True  # pyrefly: ignore[unnecessary-comparison]
     assert len(log) == 3
 
 
@@ -154,7 +154,7 @@ def test_on_exception_tuple() -> None:
 
     log: list[Exception] = []
 
-    assert keyerror_valueerror_then_true(log) is True
+    assert keyerror_valueerror_then_true(log) is True  # pyrefly: ignore[unnecessary-comparison]
     assert len(log) == 2
     assert isinstance(log[0], KeyError)
     assert isinstance(log[1], ValueError)
@@ -839,7 +839,7 @@ def test_on_exception_in_thread() -> None:
                 raise e
 
             log: list[Exception] = []
-            assert keyerror_then_true(log, 3) is True
+            assert keyerror_then_true(log, 3) is True  # pyrefly: ignore[unnecessary-comparison]
             assert len(log) == 3
 
         except Exception as ex:  # ruff:ignore[catch-exception-or-base-exception]

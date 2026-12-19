@@ -103,7 +103,7 @@ async def test_on_exception_tuple() -> None:
         raise e
 
     log: list[Exception] = []
-    assert (await keyerror_valueerror_then_true(log)) is True
+    assert (await keyerror_valueerror_then_true(log)) is True  # pyrefly: ignore[unnecessary-comparison]
     assert len(log) == 2
     assert isinstance(log[0], KeyError)
     assert isinstance(log[1], ValueError)
