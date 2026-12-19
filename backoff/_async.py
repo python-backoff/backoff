@@ -137,16 +137,6 @@ def retry_predicate(
                     break
 
                 await _call_handlers(on_backoff, **details, value=ret, wait=seconds)
-
-                # Note: there is no convenient way to pass explicit event
-                # loop to decorator, so here we assume that either default
-                # thread event loop is set and correct (it mostly is
-                # by default), or Python >= 3.5.3 or Python >= 3.6 is used
-                # where loop.get_event_loop() in coroutine guaranteed to
-                # return correct value.
-                # See for details:
-                #   <https://groups.google.com/forum/#!topic/python-tulip/yF9C-rFpiKk>
-                #   <https://bugs.python.org/issue28613>
                 await asyncio.sleep(seconds)
                 continue
             await _call_handlers(on_success, **details, value=ret)
