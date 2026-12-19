@@ -45,7 +45,7 @@ def _maybe_call(f: _MaybeCallable[T] | None, *args: Any, **kwargs: Any) -> T | N
         try:
             return f(*args, **kwargs)  # ty:ignore[invalid-explicit-return]
         except TypeError:
-            return f  # type: ignore[return-value] # ty:ignore[invalid-explicit-return]
+            return f  # mypy: ignore[return-value] # ty:ignore[invalid-explicit-return]
     else:
         return f
 
@@ -162,7 +162,7 @@ class Attempt:
 
 def _dispatch_handlers(handlers: Iterable[_ContextHandler], **details: Any) -> None:
     for hdlr in handlers:
-        hdlr(details)  # type: ignore[arg-type] # ty:ignore[invalid-argument-type]
+        hdlr(details)  # mypy: ignore[arg-type] # ty:ignore[invalid-argument-type]
 
 
 def _prepare_logger(logger: _AnyLoggerOrName | None) -> _AnyLogger | None:
@@ -190,7 +190,7 @@ def _config_handlers(
             logger=logger,
             log_level=log_level,
         )
-        handlers.append(log_handler)  # type: ignore[arg-type] # ty:ignore[invalid-argument-type]
+        handlers.append(log_handler)  # mypy: ignore[arg-type] # ty:ignore[invalid-argument-type]
 
     if user_handlers is None:
         return handlers

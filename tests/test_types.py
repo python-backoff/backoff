@@ -1,4 +1,4 @@
 from backoff.types import ContextDetails, Details
 
-assert Details  # type: ignore[truthy-function]
-assert ContextDetails  # type: ignore[truthy-function]
+assert Details  # mypy: ignore[truthy-function]
+assert ContextDetails  # mypy: ignore[truthy-function]

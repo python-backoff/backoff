@@ -150,7 +150,7 @@ def retry_exception(
 ) -> Callable[P, T]:
     @functools.wraps(target)
     def retry(*args: P.args, **kwargs: P.kwargs) -> T:
-        ret: T = None  # type: ignore[assignment] # ty:ignore[invalid-assignment]
+        ret: T = None  # mypy: ignore[assignment] # ty:ignore[invalid-assignment]
 
         for attempt in retry_context(
             exception,
@@ -158,7 +158,7 @@ def retry_exception(
             max_tries=max_tries,
             max_time=max_time,
             jitter=jitter,
-            giveup=giveup,  # type: ignore[arg-type] # ty:ignore[invalid-argument-type]
+            giveup=giveup,  # mypy: ignore[arg-type] # ty:ignore[invalid-argument-type]
             on_try=_adapt_context_handlers(on_try, target, args, kwargs),
             on_success=_adapt_context_handlers(on_success, target, args, kwargs),
             on_backoff=_adapt_context_handlers(on_backoff, target, args, kwargs),

@@ -43,7 +43,7 @@ class ContextDetails(_BaseContextDetails, _ContextCallDetails, total=False):
 
 T = TypeVar("T")
 
-_AnyLogger = logging.Logger | logging.LoggerAdapter  # type: ignore[type-arg]
+_AnyLogger = logging.Logger | logging.LoggerAdapter  # mypy: ignore[type-arg]
 _AnyLoggerOrName = str | _AnyLogger
 _CallableT = TypeVar("_CallableT", bound=Callable[..., Any])  # ruff:ignore[unused-private-type-var]
 _ContextHandler = (

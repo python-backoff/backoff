@@ -207,7 +207,7 @@ def retry_exception(
         *args: P.args,
         **kwargs: P.kwargs,
     ) -> T:
-        ret: T = None  # type: ignore[assignment] # ty:ignore[invalid-assignment]
+        ret: T = None  # mypy: ignore[assignment] # ty:ignore[invalid-assignment]
 
         async for attempt in aretry_context(
             exception,
