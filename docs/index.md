@@ -33,6 +33,11 @@ Install via pip:
 pip install python-backoff
 ```
 
+!!! tip "Migrating from litl/backoff?"
+
+    Uninstall `backoff` before you install `python-backoff`. See the
+    [migration guide](migrating.md).
+
 Basic retry on exception:
 
 ```python
