@@ -445,6 +445,10 @@ Tenacity:
 - More complex configuration options
 - More actively maintained recently
 
+### How do I migrate from litl/backoff?
+
+The import name is the same. Uninstall `backoff`, then install `python-backoff`. The [migration guide](migrating.md) also shows how to repair an environment that had both.
+
 ### Can I migrate from retrying or retry?
 
 Yes, but the API is different. Backoff uses decorators with different parameter names.

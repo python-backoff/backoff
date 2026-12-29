@@ -24,6 +24,7 @@ nav = [
     { "Examples" = "examples.md" },
     { "API Reference" = "api/backoff/index.md" },
     { "FAQ" = "faq.md" },
+    { "Migrating from litl/backoff" = "migrating.md" },
     { "Changelog" = "changelog.md" },
 ]
 watch = [
