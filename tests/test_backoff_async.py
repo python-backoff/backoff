@@ -74,6 +74,23 @@ async def test_on_predicate_max_tries_callable() -> None:
 
 
 @pytest.mark.anyio
+async def test_on_predicate_async_predicate() -> None:
+    async def is_negative(value: int) -> bool:
+        await asyncio_sleep(0)
+        return value < 0
+
+    calls: list[int] = []
+
+    @backoff.on_predicate(backoff.constant, is_negative, interval=0, max_tries=5)
+    async def next_value() -> int:
+        calls.append(len(calls) - 2)
+        return calls[-1]
+
+    assert await next_value() == 0
+    assert calls == [-2, -1, 0]
+
+
+@pytest.mark.anyio
 async def test_on_exception() -> None:
     @backoff.on_exception(backoff.expo, KeyError)
     async def keyerror_then_true(log: list[Exception], n: int) -> bool:

@@ -97,6 +97,7 @@ def retry_predicate(
     on_success = _ensure_coroutines(on_success)
     on_backoff = _ensure_coroutines(on_backoff)
     on_giveup = _ensure_coroutines(on_giveup)
+    predicate = _ensure_coroutine(predicate)
 
     # Easy to implement, please report if you need this.
     assert not inspect.iscoroutinefunction(max_tries)
@@ -125,7 +126,7 @@ def retry_predicate(
             ret = await target(*args, **kwargs)
             details["elapsed"] = state.record_elapsed()
 
-            if predicate(ret):
+            if await predicate(ret):
                 if state.exhausted():
                     await _call_handlers(on_giveup, **details, value=ret)
                     break
