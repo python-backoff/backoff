@@ -47,7 +47,7 @@ repos:
     -   id: check-readthedocs
     -   id: check-renovate
 -   repo: https://github.com/adamtheturtle/doccmd-pre-commit
-    rev: v2026.12.10
+    rev: v2026.12.14
     hooks:
     -   id: doccmd
         name: Ruff check fix docs
@@ -55,4 +55,4 @@ repos:
         alias: ruff-check-fix-docs
         args: ["--language", "python", "--no-pad-file", "--no-pad-groups", "--command", "ruff check --fix", "docs/"]
         additional_dependencies:
-        - ruff==0.17.4
+        - ruff==0.17.8
