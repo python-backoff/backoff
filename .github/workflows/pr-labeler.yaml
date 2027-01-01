@@ -21,6 +21,6 @@ jobs:
     permissions:
       pull-requests: write  # to autolabel PRs
     steps:
-      - uses: release-drafter/release-drafter/autolabeler@v7.11.0
+      - uses: release-drafter/release-drafter/autolabeler@v8.1.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
