@@ -25,9 +25,9 @@ workflows:
         - 'actions/upload-pages-artifact@v5.0.0'
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/pr-labeler.yaml':
-        - 'release-drafter/release-drafter@v7.11.0'
+        - 'release-drafter/release-drafter@v8.1.0'
     '.github/workflows/release-drafter.yaml':
-        - 'release-drafter/release-drafter@v7.11.0'
+        - 'release-drafter/release-drafter@v8.1.0'
     '.github/workflows/zizmor.yaml':
         - 'actions/checkout@v7.0.1'
         - 'zizmorcore/zizmor-action@v0.9.2'
@@ -133,9 +133,9 @@ dependencies:
         repo_id: 178055147
         uses:
             - 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405'
-    'release-drafter/release-drafter@v7.11.0':
-        ref: 'v7.11.0'
-        commit: 'sha1-d1a19e60e81a7e650d00a7de9277f87e439117ea'
+    'release-drafter/release-drafter@v8.1.0':
+        ref: 'v8.1.0'
+        commit: 'sha1-a8c0645c9a394340fc4c35b945a4c5d227fd82da'
         owner_id: 58292376
         repo_id: 139022359
     'reviewdog/action-actionlint@v1.85.0':
